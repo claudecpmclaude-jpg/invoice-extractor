@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: invoicex
+      POSTGRES_PASSWORD: invoicex
+      POSTGRES_DB: invoicex
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invoicex"]
+      interval: 2s
+      retries: 20
+  api:
+    build: .
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY}
+      INVOICEX_DATABASE_URL: postgresql+psycopg://invoicex:invoicex@db:5432/invoicex
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
