@@ -88,6 +88,18 @@ ANTHROPIC_API_KEY=... docker compose up --build
 curl -F file=@invoice.pdf localhost:8000/invoices
 ```
 
+## Deploy
+
+The image in `Dockerfile` runs the API on port 8000.
+
+1. Set `ANTHROPIC_API_KEY` and point `INVOICEX_DATABASE_URL` at PostgreSQL
+   (`postgresql+psycopg://user:pass@host:5432/invoices`). SQLite works for a single small
+   instance. Tables are created on start.
+2. Run the container on any Docker host (`docker compose up -d --build` on a VPS) and put
+   it behind HTTPS.
+3. Restrict who can reach it: the API has no login of its own, so keep it on a private
+   network or behind your gateway's authentication.
+
 ## Tests
 
 ```bash
